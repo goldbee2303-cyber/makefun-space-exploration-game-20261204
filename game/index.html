@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pale Lantern — Deep Survey</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>PALE LANTERN</h1>
+        <p>Deep survey of the Quiet Reach</p>
+      </div>
+    </div>
+    <div class="gauge" id="gauge-fuel">
+      <span class="gauge-label">Fuel</span>
+      <span class="gauge-track"><span class="gauge-fill" id="fuel-fill"></span></span>
+      <strong id="fuel-value">100</strong>
+    </div>
+    <div class="gauge" id="gauge-hull">
+      <span class="gauge-label">Hull</span>
+      <span class="gauge-track"><span class="gauge-fill hull" id="hull-fill"></span></span>
+      <strong id="hull-value">100</strong>
+    </div>
+    <div class="stat"><span>Survey data</span><strong id="data-value">0 ◆</strong></div>
+    <div class="stat"><span>Credits</span><strong id="credits-value">40 ¢</strong></div>
+    <div class="stat"><span>Samples</span><strong id="samples-value">0 / 6</strong></div>
+    <div class="stat warnable" id="sol-stat"><span>Mission clock</span><strong id="sol-value">Sol 1 / 24</strong></div>
+    <div class="stat"><span>Sites charted</span><strong id="charted-value">0 / 8</strong></div>
+  </header>
+
+  <main id="layout">
+    <section id="stage">
+      <canvas id="map" width="880" height="660"></canvas>
+      <div id="objective">
+        <span class="objective-tag">Contract</span>
+        <span id="objective-text">Chart 8 sites, gather 900 ◆ of survey data, then bring the Lantern home to Port Lumen before Sol 24 ends.</span>
+      </div>
+      <div id="banner" class="hidden">
+        <span id="banner-kicker">Discovery</span>
+        <strong id="banner-title"></strong>
+        <span id="banner-text"></span>
+      </div>
+      <div id="card" class="hidden" role="dialog" aria-live="polite"></div>
+      <div id="minimap-note">QUIET REACH · SECTOR CHART 7</div>
+    </section>
+
+    <aside id="panel">
+      <section id="site-card">
+        <div id="site-head">
+          <span id="site-kind">Selected site</span>
+          <span id="site-badge">UNSCANNED</span>
+        </div>
+        <h2 id="site-name">No course plotted</h2>
+        <p id="site-desc">Click a planet, wreck or signal on the chart. Scan to learn what a site holds before you spend the fuel to reach it.</p>
+        <dl id="site-facts">
+          <div><dt>Distance</dt><dd id="fact-distance">—</dd></div>
+          <div><dt>Fuel to reach</dt><dd id="fact-fuel">—</dd></div>
+          <div><dt>Survey yield</dt><dd id="fact-yield">?</dd></div>
+          <div><dt>Hazard</dt><dd id="fact-hazard">?</dd></div>
+        </dl>
+        <div id="site-actions">
+          <button id="btn-plot" type="button">Plot course</button>
+          <button id="btn-scan" type="button">Scan pulse</button>
+          <button id="btn-survey" type="button">Survey site</button>
+        </div>
+        <p id="site-hint">WASD thrust · Shift brake · Space scan · E survey · F autopilot</p>
+      </section>
+
+      <section id="depot" class="hidden">
+        <h3>Port Lumen — dock services</h3>
+        <div id="depot-actions"></div>
+      </section>
+
+      <section id="log-wrap">
+        <div id="log-head">
+          <h3>Survey log</h3>
+          <span id="log-count">0 entries</span>
+        </div>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="ticker">
+    <span id="ticker-label">Lantern</span>
+    <span id="ticker-text">Drift is free. Thrust is not. Brake early — planets pull harder than they look.</span>
+    <span id="speed-readout">drift 0.0</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
