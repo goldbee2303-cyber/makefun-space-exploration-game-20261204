@@ -194,7 +194,7 @@ export function contractProgressLine(state) {
   if (charted >= CONTRACT.sitesToChart && state.data >= CONTRACT.dataGoal) {
     return 'Contract complete on paper — bring the Lantern home to Port Lumen to file it.';
   }
-  return `${charted} of ${CONTRACT.sitesToChart} sites charted · ${state.data} of ${CONTRACT.dataGoal} ◆ gathered. The far edge pays better.`;
+  return `${charted}/${CONTRACT.sitesToChart} sites charted · ${state.data}/${CONTRACT.dataGoal} ◆ gathered. Far edge pays better.`;
 }
 
 export const DEPOT_SERVICES = [

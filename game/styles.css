@@ -37,8 +37,8 @@ html, body {
 #topbar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 8px 18px;
+  gap: 14px;
+  padding: 7px 16px;
   border-bottom: 1px solid var(--line);
   background: rgba(8, 17, 31, 0.92);
   min-height: 62px;
@@ -59,29 +59,39 @@ html, body {
 
 #brand h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   letter-spacing: 0.18em;
   font-weight: 800;
 }
 
 #brand p {
   margin: 1px 0 0;
-  font-size: 11.5px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
   color: var(--dim);
   text-transform: uppercase;
 }
 
 .gauge { display: flex; align-items: center; gap: 8px; }
+#gauge-fuel {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 200, 87, 0.55);
+  border-radius: 9px;
+  background: rgba(62, 42, 8, 0.42);
+  box-shadow: 0 0 18px rgba(255, 176, 58, 0.12);
+}
+#gauge-fuel .gauge-label { color: var(--amber); font-size: 12px; }
+#gauge-fuel .gauge-track { width: 104px; height: 13px; }
+#fuel-value { color: #fff3c4; font-size: 21px; letter-spacing: 0.01em; }
 .gauge-label, .stat span {
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--faint);
   font-weight: 700;
 }
 .gauge-track {
-  width: 78px;
+  width: 72px;
   height: 10px;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -101,8 +111,8 @@ html, body {
 .gauge-fill.low { background: linear-gradient(90deg, #c73e54, var(--rose)); }
 .gauge strong, .stat strong {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
 }
 .stat { display: flex; flex-direction: column; gap: 1px; }
 .stat strong { color: var(--cyan); }
@@ -145,8 +155,9 @@ html, body {
   border: 1px solid rgba(87, 230, 217, 0.35);
   border-radius: 8px;
   background: rgba(6, 14, 26, 0.82);
-  font-size: 13.5px;
-  line-height: 1.35;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.32;
 }
 .objective-tag {
   flex: none;
@@ -250,12 +261,12 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 /* ---------- side panel ---------- */
 #panel {
-  width: 372px;
+  width: 386px;
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 10px;
+  gap: 8px;
+  padding: 9px;
   border-left: 1px solid var(--line);
   background: rgba(8, 16, 29, 0.94);
   min-height: 0;
@@ -265,7 +276,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   border: 1px solid var(--line);
   border-radius: 12px;
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  padding: 12px 15px;
+  padding: 11px 14px;
 }
 
 #site-head { display: flex; justify-content: space-between; align-items: center; }
@@ -288,19 +299,19 @@ button:disabled { opacity: 0.42; cursor: default; }
 #site-badge.known { color: #06231f; background: var(--cyan); border-color: var(--cyan); }
 #site-badge.done { color: #2a1c02; background: var(--amber); border-color: var(--amber); }
 
-#site-name { margin: 5px 0 4px; font-size: 24px; letter-spacing: 0.01em; }
-#site-desc { margin: 0; color: var(--dim); font-size: 13.5px; line-height: 1.42; min-height: 38px; }
+#site-name { margin: 4px 0 3px; font-size: 27px; letter-spacing: 0.01em; }
+#site-desc { margin: 0; color: #b8cbe8; font-size: 13.8px; line-height: 1.38; min-height: 36px; }
 
 #site-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px 14px;
-  margin: 12px 0;
+  margin: 10px 0 8px;
 }
 #site-facts div {
   border: 1px solid rgba(36, 64, 95, 0.8);
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   background: rgba(5, 11, 22, 0.55);
 }
 #site-facts dt {
@@ -313,14 +324,39 @@ button:disabled { opacity: 0.42; cursor: default; }
 #site-facts dd {
   margin: 1px 0 0;
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
 }
+
+#route-call {
+  margin: 0 0 9px;
+  padding: 8px 11px;
+  border: 1px solid rgba(87, 230, 217, 0.5);
+  border-left: 4px solid var(--cyan);
+  border-radius: 8px;
+  background: rgba(8, 48, 52, 0.48);
+}
+#route-call.risk {
+  border-color: rgba(255, 200, 87, 0.62);
+  border-left-color: var(--amber);
+  background: rgba(66, 43, 7, 0.5);
+}
+#route-call-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+#route-call.risk #route-call-label { color: var(--amber); }
+#route-call-text { display: block; font-size: 13.2px; line-height: 1.32; color: #ffffff; }
 
 #site-actions { display: flex; gap: 8px; }
 #site-actions button { flex: 1; padding: 10px 6px; }
 #site-hint {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: 11.5px;
   color: var(--faint);
   text-align: center;
@@ -329,9 +365,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 #depot h3, #log-wrap h3 {
   margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--amber);
 }
@@ -359,8 +395,8 @@ button:disabled { opacity: 0.42; cursor: default; }
   border-left: 3px solid var(--line);
   border-radius: 0 8px 8px 0;
   background: rgba(5, 11, 22, 0.5);
-  font-size: 12.6px;
-  line-height: 1.38;
+  font-size: 13.2px;
+  line-height: 1.31;
 }
 #log li .log-icon { flex: none; font-size: 14px; line-height: 1.3; }
 #log li .log-sol {
@@ -386,8 +422,8 @@ button:disabled { opacity: 0.42; cursor: default; }
   padding: 7px 18px;
   border-top: 1px solid var(--line);
   background: rgba(8, 17, 31, 0.92);
-  font-size: 13px;
-  color: var(--dim);
+  font-size: 13.6px;
+  color: #b8cbe8;
   min-height: 36px;
 }
 #ticker-label {
@@ -407,3 +443,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 
 .hidden { display: none !important; }
+
+/* Docked layout: services take priority without pushing the log heading off-screen. */
+#panel:has(#depot:not(.hidden)) #site-hint { display: none; }
+#panel:has(#depot:not(.hidden)) #depot-actions button { padding: 5px 8px; font-size: 11.8px; }

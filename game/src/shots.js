@@ -28,7 +28,7 @@ function exhaustTrail(state, count = 34) {
       vy: -Math.sin(ship.heading) * 30,
       life: 1.4,
       age: i / count,
-      size: 3.6 - i * 0.05,
+      size: 4.8 - i * 0.065,
       color: i % 3 ? '#ffb03a' : '#fff3c4',
     });
   }
@@ -43,33 +43,33 @@ const KNOWN_NEAR = [
 function coverState(state) {
   state.phase = 'flying';
   setSol(state, 7);
-  state.fuel = 68;
+  state.fuel = 46;
   state.hull = 86;
   state.data = 545;
   state.credits = 87;
   state.samples = 3;
   state.known = new Set(KNOWN_NEAR);
   state.charted = new Set(['pell-rusk', 'vesskar', 'ondara', 'lirra']);
-  Object.assign(state.ship, { x: 862, y: 488, vx: 96, vy: 30, heading: 0.3, thrusting: true });
+  Object.assign(state.ship, { x: 932, y: 622, vx: 112, vy: 4, heading: 0.02, thrusting: true });
   plotCourse(state, siteById('listening-arch'));
   state.autopilot = true;
-  state.scanPulse = { x: state.ship.x, y: state.ship.y, age: 0.62, max: state.scanRange };
+  state.scanPulse = { x: state.ship.x, y: state.ship.y, age: 0.52, max: state.scanRange };
   exhaustTrail(state);
   seedLog(state, [
-    [7, 'scan', '◎', '<b>The Listening Arch</b> resolved — a stone arch the size of a moon, facing nothing, listening to everything.'],
-    [6, 'find', '◆', '<b>Lirra charted.</b> Trees three kilometres high hold lakes in their crowns. <b>+165 ◆</b> · +2 samples'],
-    [5, 'find', '◆', '<b>Ondara charted.</b> Night-side plankton answer the Lantern\u2019s lamp in slow green waves. <b>+150 ◆</b>'],
-    [4, 'scan', '◎', '<b>Morvain</b> resolved — ringed giant; skimming its upper air refills the tanks.'],
+    [7, 'scan', '◎', '<b>The Listening Arch</b> resolved — moon-sized stone arch, <b>340 ◆</b>, radiation hazard.'],
+    [6, 'find', '◆', '<b>Lirra charted.</b> Crown lakes in three-kilometre trees. <b>+165 ◆</b> · +2 samples'],
+    [5, 'find', '◆', '<b>Ondara charted.</b> Plankton answered the lamp in green waves. <b>+150 ◆</b>'],
+    [4, 'scan', '◎', '<b>Morvain</b> resolved — skim its upper air to refill the tanks.'],
     [3, 'find', '◆', '<b>Vesskar charted.</b> Salt ghosts of an ocean in the old riverbeds. <b>+120 ◆</b>'],
     [2, 'good', '⚓', 'Undocked from <b>Port Lumen</b>. Contract: 8 sites, 900 ◆, home by Sol 24.'],
   ]);
-  state.ticker = 'Course plotted to The Listening Arch — 340 ◆ if the radiation lets you stay. Morvain can refill the tanks on the way.';
+  state.ticker = 'Direct burn to the Arch leaves a tight reserve — detour through Morvain to scoop fuel, or commit for 340 ◆.';
 }
 
 function discoveryState(state) {
   coverState(state);
   setSol(state, 9);
-  state.fuel = 54;
+  state.fuel = 39;
   state.hull = 82;
   state.data = 775;
   state.credits = 101;
@@ -111,7 +111,7 @@ function discoveryState(state) {
 function depotState(state) {
   coverState(state);
   setSol(state, 13);
-  state.fuel = 34;
+  state.fuel = 24;
   state.hull = 71;
   state.data = 690;
   state.credits = 132;

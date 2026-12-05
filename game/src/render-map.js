@@ -171,9 +171,15 @@ function drawRoute(ctx, state, view, time) {
   if (!state.waypoint || state.phase === 'title') return;
   const from = toScreen(view, state.ship.x, state.ship.y);
   const to = toScreen(view, state.waypoint.x, state.waypoint.y);
-  ctx.strokeStyle = state.autopilot ? 'rgba(141, 240, 164, 0.9)' : 'rgba(87, 230, 217, 0.75)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([8, 7]);
+  ctx.strokeStyle = state.autopilot ? 'rgba(141, 240, 164, 0.28)' : 'rgba(87, 230, 217, 0.24)';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(from.x, from.y);
+  ctx.lineTo(to.x, to.y);
+  ctx.stroke();
+  ctx.strokeStyle = state.autopilot ? 'rgba(190, 255, 205, 0.98)' : 'rgba(150, 255, 244, 0.95)';
+  ctx.lineWidth = 3.4;
+  ctx.setLineDash([11, 7]);
   ctx.lineDashOffset = -time * 26;
   ctx.beginPath();
   ctx.moveTo(from.x, from.y);
@@ -182,16 +188,16 @@ function drawRoute(ctx, state, view, time) {
   ctx.setLineDash([]);
   ctx.strokeStyle = PALETTE.cyan;
   ctx.beginPath();
-  ctx.arc(to.x, to.y, 11 + Math.sin(time * 4) * 2, 0, Math.PI * 2);
+  ctx.arc(to.x, to.y, 15 + Math.sin(time * 4) * 2, 0, Math.PI * 2);
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(to.x - 16, to.y);
-  ctx.lineTo(to.x + 16, to.y);
-  ctx.moveTo(to.x, to.y - 16);
-  ctx.lineTo(to.x, to.y + 16);
+  ctx.moveTo(to.x - 21, to.y);
+  ctx.lineTo(to.x + 21, to.y);
+  ctx.moveTo(to.x, to.y - 21);
+  ctx.lineTo(to.x, to.y + 21);
   ctx.stroke();
   if (state.autopilot) {
-    label(ctx, (from.x + to.x) / 2, (from.y + to.y) / 2 - 10, 'AUTOPILOT', PALETTE.green, 11);
+    label(ctx, from.x + (to.x - from.x) * 0.2, from.y + (to.y - from.y) * 0.2 + 25, 'AUTOPILOT', '#c9ffd4', 12.5, true);
   }
 }
 
@@ -205,7 +211,7 @@ function drawPredictedDrift(ctx, state, view) {
     ctx.globalAlpha = 0.75 * (1 - index / points.length);
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
     ctx.fill();
   });
   ctx.globalAlpha = 1;
@@ -214,7 +220,7 @@ function drawPredictedDrift(ctx, state, view) {
 function drawSite(ctx, state, view, site, time) {
   const pos = sitePosition(state, site);
   const p = toScreen(view, pos.x, pos.y);
-  const r = Math.max(9, site.r * view.scale);
+  const r = Math.max(11, site.r * view.scale * 1.07);
   const known = siteState(state, site);
 
   if (known === 'unknown') {
@@ -228,24 +234,24 @@ function drawSite(ctx, state, view, site, time) {
 
   if (state.selectedId === site.id) {
     ctx.strokeStyle = PALETTE.cyan;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 2.6;
     ctx.setLineDash([6, 5]);
     ctx.lineDashOffset = -time * 18;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, r + 13, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, r + 15, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
   }
 
   const charted = known === 'charted';
   const labelDrop = site.rings ? 34 : 19;
-  label(ctx, p.x, p.y + r + labelDrop, site.name, charted ? PALETTE.amber : '#ffffff', 14, true);
+  label(ctx, p.x, p.y + r + labelDrop, site.name, charted ? PALETTE.amber : '#ffffff', 16, true);
   const sub = charted
     ? '◆ charted'
     : site.kind === 'depot'
       ? 'dock · refuel · refit'
       : `${site.yieldData} ◆ survey yield`;
-  label(ctx, p.x, p.y + r + labelDrop + 16, sub, charted ? 'rgba(255,200,87,0.9)' : 'rgba(157,180,214,0.95)', 11);
+  label(ctx, p.x, p.y + r + labelDrop + 17, sub, charted ? 'rgba(255,214,120,0.98)' : 'rgba(190,211,240,0.98)', 12.5, true);
 }
 
 function drawSignalBlip(ctx, p, time, site) {
@@ -256,11 +262,11 @@ function drawSignalBlip(ctx, p, time, site) {
   ctx.arc(p.x, p.y, 13 + pulse * 7, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = 'rgba(230, 220, 255, 0.95)';
-  ctx.font = '800 15px "Segoe UI", system-ui, sans-serif';
+  ctx.font = '900 18px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('?', p.x, p.y + 1);
-  label(ctx, p.x, p.y + 30, 'unresolved signal', 'rgba(183,156,255,0.8)', 10.5);
+  label(ctx, p.x, p.y + 32, 'unresolved signal', 'rgba(205,188,255,0.95)', 12, true);
 }
 
 function drawRings(ctx, p, r, front) {
@@ -625,7 +631,7 @@ function drawScanPulse(ctx, state, view) {
     const local = Math.max(0, progress - i * 0.13);
     const radius = local * state.scanPulse.max * view.scale;
     ctx.strokeStyle = `rgba(87, 230, 217, ${0.8 * (1 - local)})`;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 3.6;
     ctx.beginPath();
     ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
     ctx.stroke();
@@ -647,14 +653,14 @@ function drawParticles(ctx, state, view) {
 function drawShip(ctx, state, view, time) {
   const ship = state.ship;
   const p = toScreen(view, ship.x, ship.y);
-  const size = 21;
+  const size = 28;
 
-  const lamp = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 58);
-  lamp.addColorStop(0, 'rgba(255, 226, 160, 0.34)');
+  const lamp = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 76);
+  lamp.addColorStop(0, 'rgba(255, 226, 160, 0.42)');
   lamp.addColorStop(1, 'rgba(255, 226, 160, 0)');
   ctx.fillStyle = lamp;
   ctx.beginPath();
-  ctx.arc(p.x, p.y, 58, 0, Math.PI * 2);
+  ctx.arc(p.x, p.y, 76, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.save();
@@ -662,7 +668,7 @@ function drawShip(ctx, state, view, time) {
   ctx.rotate(ship.heading);
 
   if (ship.thrusting) {
-    const flame = size * (1.15 + Math.sin(time * 34) * 0.22 + Math.random() * 0.14);
+    const flame = size * (1.45 + Math.sin(time * 34) * 0.24 + Math.random() * 0.14);
     const fire = ctx.createLinearGradient(-size * 0.72, 0, -size * 0.72 - flame, 0);
     fire.addColorStop(0, '#fff6d8');
     fire.addColorStop(0.45, '#ffb03a');
@@ -677,7 +683,7 @@ function drawShip(ctx, state, view, time) {
   }
 
   // Swept fins first, so the hull silhouette reads over them.
-  ctx.fillStyle = '#2e7f8f';
+  ctx.fillStyle = '#25a7b8';
   ctx.beginPath();
   ctx.moveTo(-size * 0.15, -size * 0.28);
   ctx.lineTo(-size * 0.95, -size * 0.92);
@@ -702,8 +708,8 @@ function drawShip(ctx, state, view, time) {
   ctx.lineTo(-size * 0.55, size * 0.4);
   ctx.quadraticCurveTo(size * 0.55, size * 0.48, size * 1.25, 0);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(10, 24, 44, 0.65)';
-  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(5, 18, 36, 0.9)';
+  ctx.lineWidth = 2;
   ctx.stroke();
 
   ctx.fillStyle = '#ffc857';
@@ -726,7 +732,21 @@ function drawShip(ctx, state, view, time) {
   ctx.fill();
   ctx.restore();
 
-  label(ctx, p.x, p.y - 34, 'SV PALE LANTERN', 'rgba(255,240,205,0.95)', 11, true);
+  if (!state.card) shipNameplate(ctx, p.x, p.y - 46);
+}
+
+function shipNameplate(ctx, x, y) {
+  const text = 'SV PALE LANTERN';
+  ctx.font = '900 12.5px "Segoe UI", system-ui, sans-serif';
+  const width = ctx.measureText(text).width + 18;
+  ctx.fillStyle = 'rgba(4, 13, 26, 0.82)';
+  ctx.strokeStyle = 'rgba(255, 200, 87, 0.72)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(x - width / 2, y - 11, width, 22, 7);
+  ctx.fill();
+  ctx.stroke();
+  label(ctx, x, y + 0.5, text, '#fff0cd', 12.5, true);
 }
 
 function drawSurveyRing(ctx, state, view) {

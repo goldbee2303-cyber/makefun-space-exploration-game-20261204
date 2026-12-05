@@ -14,6 +14,7 @@ import {
   upgradeCost,
 } from './actions.js';
 import { fuelEstimate } from './physics.js';
+import { describeRouteDecision } from './route-decision.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -43,6 +44,9 @@ export function createHud(onAction) {
     factFuel: el('fact-fuel'),
     factYield: el('fact-yield'),
     factHazard: el('fact-hazard'),
+    routeCall: el('route-call'),
+    routeCallLabel: el('route-call-label'),
+    routeCallText: el('route-call-text'),
     btnPlot: el('btn-plot'),
     btnScan: el('btn-scan'),
     btnSurvey: el('btn-survey'),
@@ -76,7 +80,7 @@ export function createHud(onAction) {
       state.phase === 'title'
         ? 'Chart 8 sites, gather 900 ◆ of survey data, then bring the Lantern home to Port Lumen before Sol 24 ends.'
         : state.phase === 'over'
-          ? `Run complete — ${state.charted.size} sites charted, ${state.data} ◆ gathered, final score ${state.result?.score ?? 0}.`
+          ? `Run complete — ${state.charted.size} sites · ${state.data} ◆ · score ${state.result?.score ?? 0}.`
           : contractProgressLine(state);
 
     const nextLog = state.log.map((entry) => entry.html).join('|');
@@ -140,6 +144,7 @@ function updateSiteCard(nodes, state) {
     nodes.factFuel.textContent = '—';
     nodes.factYield.textContent = '?';
     nodes.factHazard.textContent = '?';
+    updateRouteCall(nodes, describeRouteDecision(state, null, 'unknown', 0));
     nodes.btnPlot.disabled = true;
   } else {
     const known = siteState(state, site);
@@ -154,10 +159,12 @@ function updateSiteCard(nodes, state) {
       known === 'unknown'
         ? 'Something is out there. A scan pulse from closer in will resolve it — or fly blind and find out the expensive way.'
         : site.blurb;
+    const fuelCost = fuelEstimate(state, site);
     nodes.factDistance.textContent = `${distance} units`;
-    nodes.factFuel.textContent = `≈ ${fuelEstimate(state, site)} fuel`;
+    nodes.factFuel.textContent = `≈ ${fuelCost} fuel`;
     nodes.factYield.textContent = known === 'unknown' ? '?' : site.kind === 'depot' ? '—' : `${site.yieldData} ◆`;
     nodes.factHazard.textContent = known === 'unknown' ? '?' : HAZARD_LABELS[site.hazard];
+    updateRouteCall(nodes, describeRouteDecision(state, site, known, fuelCost));
     nodes.btnPlot.disabled = state.phase !== 'flying';
     nodes.btnPlot.textContent = state.waypoint?.siteId === site.id ? 'Course plotted ✓' : 'Plot course';
   }
@@ -172,6 +179,12 @@ function updateSiteCard(nodes, state) {
       ? `Survey ${near.site.name}`
       : 'Survey site';
   nodes.btnSurvey.classList.toggle('primary', Boolean(near) && !state.surveying);
+}
+
+function updateRouteCall(nodes, decision) {
+  nodes.routeCallLabel.textContent = decision.label;
+  nodes.routeCallText.textContent = decision.text;
+  nodes.routeCall.classList.toggle('risk', decision.tone === 'risk');
 }
 
 function updateBanner(nodes, state) {
